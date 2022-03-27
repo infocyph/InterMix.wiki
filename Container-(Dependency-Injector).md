@@ -20,7 +20,7 @@ class DemoClass
 {
     const callOn = 'getTestResultX';
 
-    public function __construct(Request $request, $bid)
+    public function __construct(Request $request)
     {
         echo "DemoClassConstructor \n";
     }
@@ -39,7 +39,7 @@ class DemoClass
 // Lets run
 Container::registerClass(TestClass::class, ['id' => 12])
         ->registerMethod(TestClass::class, 'getTestResult', [])
-        ->registerParamToClass('common', ['bid' => RestClass::class])
+        ->registerParamToClass('common', ['bid' => DemoClass::class])
         ->callMethod(TestClass::class);
 ```
 **Lets see what is happening in our call.**
@@ -52,7 +52,7 @@ Container::registerClass(TestClass::class, ['id' => 12])
 1. It tried to initialize `TestClass::class`.
 2. Meanwhile it found Constructor parameters then Resolved The `Request` class. Afterwards it also passed the `id` parameter to $id
 3. Class initialized
-4. Afterwards, it checked for `getTestResult` method resolved the `FilterMe` class. Found `bid` parameter resolved it as `RestClass::class`
+4. Afterwards, it checked for `getTestResult` method resolved the `FilterMe` class. Found `bid` parameter resolved it as `DemoClass::class`
 5. Method initialized. **callMethod** will return the found result from the method.
 
 # Now lets look into our available methods
