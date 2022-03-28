@@ -9,6 +9,6 @@ $myVariable = new Arrject($myVariable);
 ```
 And you are good to go!
 
-# Available methods?
+# What is available for me?
 
-All the methods implemented by **ArrayAccess, Iterator, Countable, JsonSerializable** and some additional methods to satisfy & provide several other functionality.
+All the methods implemented by **ArrayAccess, Iterator, Countable, JsonSerializable** and some additional methods to satisfy & provide several other functionality (like dynamic value set/unset etc.)!
