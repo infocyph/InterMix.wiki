@@ -59,3 +59,5 @@ $houseClass::__mix($lemonade);
 // Now all those method (lemon & water) is available in `houseClass` as well
 $houseClass->lemon() // get: Squeeze Lemon
 ```
+# Caution
+It uses `__call` & `__callStatic` magic methods. Be careful if your class already using them. It will end up in conflict.
