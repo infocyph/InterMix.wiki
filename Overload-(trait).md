@@ -2,7 +2,7 @@
 Just include this trait in one of your class. And you can easily, store/retrieve values dynamically.
 
 # How? What?
-Simply include `use Overload` in your class (for example we assume the name **Request**). Now you lets see:
+Simply include `use Overload` in your class (for example we assume the name **Request**). Now lets see:
 ```php
 $request = new Request();
 
