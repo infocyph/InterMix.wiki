@@ -1,7 +1,7 @@
 # Why?
 It may be not common for everyone but for some of us, where we faced that we need and array to be used as object or vice versa. Obviously for different scenario. Also there is some use cases where a method only available to object or another method available to only array.
 
-# And
+# Uses
 Simply define a variable like 
 
 ```php
