@@ -11,7 +11,8 @@ class TestClass
 
     public function getTestResult(FilterMe $filter, $bid)
     {
-        echo "TestClassGTR $bid \n";
+        echo "TestClassGTR \n";
+        print_r($bid);
     }
 }
 
@@ -60,11 +61,11 @@ We used static methods for initialize (as you have seen `Container::registerClas
 ### Initialize
 
 #### `registerClass(string $class, array $parameters = [])`
-Takes class name in first parameter and in 2nd parameter it will take the parameters as associative arrays for passing into constructor. The keys should be same as the parameter name.
+Takes class name in first parameter and in 2nd parameter it will take the parameters as associative arrays for passing into constructor (if [`disableNamedParameter()`](#disablenamedparameter) is set, you can pass sequential array instead). The keys should be same as the parameter name.
 if you don't need to pass any extra parameter in constructor, you can omit this.
 
 #### `registerMethod(string $class, string $method, array $parameters = [])`
-Class name, method name, parameters (associative array passing to method, The keys should be same as the parameter name).
+Class name, method name, parameters (associative array passing to method, The keys should be same as the parameter name, also if [`disableNamedParameter()`](#disablenamedparameter) is set, you can pass sequential array instead).
 if you need only Class initialized object or don't need to pass any extra parameter in method and have `callOn` set up in class, you can omit this.
 
 #### `registerClosure(string $closureAlias, Closure $function, array $parameters = [])`
