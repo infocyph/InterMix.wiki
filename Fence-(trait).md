@@ -17,7 +17,7 @@ class Required {
  use Requirement;
 }
 ```
-#### Initializing these classes will now produce Error, so we have to use them differently
+#### Instead of initializing with `new`, we have to use them differently
 ```php
 // Singleton will return same instance over and over, once defined
 $sgi = Singleton::getInstance();
