@@ -13,7 +13,7 @@ class House {
 $houseClass = new House();
 
 // Inject a method
-$houseClass::__register('paint', function() {
+$houseClass::register('paint', function() {
    return $this->color;
 });
 
@@ -25,7 +25,7 @@ Lets' check another one alike,
 
 ```php
 // Inject a method
-$houseClass::__register('dot', function(... $strings) {
+$houseClass::register('dot', function(... $strings) {
    return implode('.', $strings);
 };
 
@@ -54,7 +54,7 @@ $lemonade = new class() {
 }
 
 // lets mix
-$houseClass::__mix($lemonade);
+$houseClass::mix($lemonade);
 
 // Now all those method (lemon & water) is available in `houseClass` as well
 $houseClass->lemon() // get: Squeeze Lemon
