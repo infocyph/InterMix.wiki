@@ -20,17 +20,17 @@ class Required {
 #### Instead of initializing with `new`, we have to use them differently
 ```php
 // Singleton will return same instance over and over, once defined
-$sgi = Singleton::__getInstance();
+$sgi = Singleton::instance();
 
 // Multiton will return instance by given key name (1st parameter). Same instance will be return for same name
-$mgi = Multiton::__getInstance('instanceName');
+$mgi = Multiton::instance('instanceName');
 
 // Limiton will give instance like Multiton except it will create instance upto a limit count (default 2)
-$lgi = Limiton::__getInstance('instanceName');
+$lgi = Limiton::instance('instanceName');
 $lgi->setLimit(5); // changing limit count
 
 // Singleton with requirements binding
-$rgi = Required::__getInstance([
+$rgi = Required::instance([
 	'extensions' => [ // Extension list
 		'curl',
 		'mbstring'
@@ -43,9 +43,9 @@ $rgi = Required::__getInstance([
 
 ```
 #### Well I wanna apply requirements in other example as well
-No problem that covered as well! `getInstance` method in **Single, Multi, Limit** accepts one (more) parameter where you can send the requirement array as well.
+No problem that covered as well! `instance` method in **Single, Multi, Limit** accepts one (more) parameter where you can send the requirement array as well.
 ```php
-$sgi = Singleton::__getInstance([
+$sgi = Singleton::instance([
 	'extensions' => [ // Extension list
 		'curl',
 		'mbstring'
