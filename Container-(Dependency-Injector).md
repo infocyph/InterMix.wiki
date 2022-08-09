@@ -239,6 +239,10 @@ Sets default method for method solving. Priority is as:
 
 Parameter won't be resolved by name. Even you don't need to pass the parameter associative. Parameters will be resolved in sequence disregarding names.
 
+#### `enableSingleton()`
+
+Enable Singleton (instead of resolving same class multiple time, return same instance for each)
+
 #### `allowPrivateMethodAccess()`
 
 Calling this method will enable private method access (though it is strongly discouraged). Afterwards you can also call private method as well.
@@ -249,9 +253,9 @@ Calling this method will enable private method access (though it is strongly dis
 
 Execute & Get the instance of `$class` after resolution.
 
-#### `callMethod(string $class)`
+#### `callMethod(string $class, string $method = null)`
 
-Execute the method & get the return after resolution.
+Execute the method & get the return after resolution. `$method` is optional here. If we need to call different method except the registered one can use this parameter.
 
 #### `callClosure(string|Closure $closureAlias)`
 
