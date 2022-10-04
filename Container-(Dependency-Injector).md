@@ -239,6 +239,9 @@ Sets default method for method solving. Priority is as:
 
 Parameter won't be resolved by name. Even you don't need to pass the parameter associative. Parameters will be resolved in sequence disregarding names.
 
+#### `disableAutoResolution()`
+
+Disable auto wiring. It will call closures/classes in usual way without resolving any dependencies.
 #### `enableSingleton()`
 
 Enable Singleton (instead of resolving same class multiple time, return same instance for each)
