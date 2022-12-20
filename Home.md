@@ -3,4 +3,3 @@ This library intended to provide you with some class oriented tools that we need
 * Dependency Injector (Container)
 * Class initialization barrier (Fence)
 * Class Macro (MacroMix)
-* Overload
