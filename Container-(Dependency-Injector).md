@@ -1,5 +1,6 @@
 ## Features
 
+- Type Hint
 - Constructor Injection
 - Method Injection
 - Parameter to Class resolution
