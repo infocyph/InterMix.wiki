@@ -13,9 +13,6 @@ class Limiton {
 class Multiton {
  use Multi;
 }
-class Required {
- use Requirement;
-}
 ```
 #### Instead of initializing with `new`, we have to use them differently
 ```php
@@ -28,19 +25,6 @@ $mgi = Multiton::instance('instanceName');
 // Limiton will give instance like Multiton except it will create instance upto a limit count (default 2)
 $lgi = Limiton::instance('instanceName');
 $lgi->setLimit(5); // changing limit count
-
-// Singleton with requirements binding
-$rgi = Required::instance([
-	'extensions' => [ // Extension list
-		'curl',
-		'mbstring'
-	],
-	'classes' => [ // Class names (with namespaces)
-		'Directory',
-		'IteratorIterator'
-	]
-]);
-
 ```
 #### Well I wanna apply requirements in other example as well
 No problem that covered as well! `instance` method in **Single, Multi, Limit** accepts one (more) parameter where you can send the requirement array as well.
