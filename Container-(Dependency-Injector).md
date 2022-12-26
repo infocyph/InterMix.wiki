@@ -152,13 +152,13 @@ We use `container()` function for initialize (as you have seen above examples). 
 
 ### Initialize
 
-#### `container(string $alias = 'oof', string|Closure $closureOrClass = null)`
+#### `container(string $alias = 'oof', string|Closure|array $closureOrClass = null)`
 
 #### `new Container(string $alias = 'oof')`
 
 #### `Container::instance(string $alias = 'oof')`
 
-Our main initializer. `$alias` is actually a signature that is unique  and can be used (through piping) across till `unset()` called. (if `container()` function used) there is optional second paramter; returns Container instance if empty. If Closure or Class name passed, related finalizers are initiated.
+Our main initializer. `$alias` is actually a signature that is unique  and can be used (through piping) across till `unset()` called. (if `container()` function used) there is optional second parameter; returns Container instance if empty. If Closure or Class name passed, related finalizers are initiated.
 
 ```php
 /* 
@@ -182,6 +182,10 @@ $return2 = container('dream')
                 'something' => BlogReport::class
             ])
             ->callMethod(TestClass::class);
+// No need to pass any param? initializing is simple (use either of below as you need):
+container('dream',['namespace\class','method']);
+container('dream',['namespace\class@method']);
+container('dream',closure());
 /*
 2. You can always keep registering and initializing under a container as long as it is alive.
 3. If one of the container not needed any more, just call unset() at the end of chain & it will be dead.
