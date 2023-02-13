@@ -1,3 +1,4 @@
+# This doc requires an update, which will be done after next release
 ## Features
 
 - Type Hint
