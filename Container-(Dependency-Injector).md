@@ -233,18 +233,12 @@ Priority: `registerMethod()` >  `const callOn` > `$defaultMethod`
 
 ### Finalize / Call the chain
 
-#### `getInstance(string $class)`
-
-Execute & Get the instance of `$class` after resolution.
-
 #### `call(string|Closure|callable $classOrClosure, string|bool $method = null)`
 #### `getReturn(string $id)`
 Execute the method (if applicable) & get the return after resolution. `$method` is optional here. If we need to call different method except the registered one can use this parameter. `getReturn()` will resolve by predefined entries.
 
-#### PSR11 compliant
+#### PSR11 compliant (get(), has())
 
 ### Finalize / destroy
-
 #### `unset()`
-
 Destroys current instance. You can no longer pipe through and the instance will be destroyed (this is not undo, just erasing the service)
