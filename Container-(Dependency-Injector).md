@@ -1,12 +1,9 @@
-# This doc requires an update, which will be done after next release
 ## Features
 
-- Type Hint
-- Constructor Injection
-- Method Injection
-- Parameter to Class resolution
+- Auto-wiring
+- Predefined definitions
+- Attribute resolution on Property
 - Parameter binding
-- Interface & Class Resolution
 
 ## Lets check with Example
 
@@ -117,17 +114,17 @@ $return1 = container('dream')
             ->registerMethod(TestClass::class, 'getTestResult', [
                 'give' => 346
             ])
-            ->registerParamToClass([
+            ->addDefinitions([
                 'bid' => RestClass::class
             ])
-            ->callMethod(TestClass::class);
+            ->getReturn(TestClass::class);
 // Example 2
 $return2 = container('route')
             ->registerClass(TestClass::class, ['id' => 12])
             ->registerMethod(TestClass::class, 'getInterfaceResult', [
                 'something' => BlogReport::class
             ])
-            ->callMethod(TestClass::class);
+            ->getReturn(TestClass::class);
 ```
 
 **Lets see what is happening in our call:**
@@ -135,8 +132,8 @@ $return2 = container('route')
 - Started the call with `container()`.
 - Provided class name in **registerClass** method. The 2nd parameter is list of parameter passable to constructor
 - Provided method name (2nd param) for the given class (1st param) along with passable parameter in 3rd in **registerMethod**
-- **registerParamToClass** taking variable to Class resolver by name
-- **callMethod** just calling the class over pre-registered method (here _getTestResult_)
+- **addDefinitions** taking variable to Class resolver by name
+- **getReturn** just calling the class over pre-registered method (here _getTestResult_)
 
 **What happened after we called?**
 
@@ -146,7 +143,7 @@ $return2 = container('route')
 - Afterwards,
   - Example 1: it checked for `getTestResult` method resolved the `FilterMe` class. Found `bid` parameter resolved it as `DemoClass::class`. Up next it got `LidClass` where it passed the `$give` in constructor.
   - Example 2: it checked for `getInterfaceResult` method. Found interface `Something`. Passed parameter there which also got filtered if the class implements & satisfies the interface.
-- Method initialized. **callMethod** will return the found result from the method.
+- Method initialized. **getReturn** will return the found result from the method.
 
 ## Now lets look into our available methods
 
@@ -154,13 +151,13 @@ We use `container()` function for initialize (as you have seen above examples). 
 
 ### Initialize
 
-#### `container(string $alias = 'oof', string|Closure|array $closureOrClass = null)`
+#### `container(string|Closure|array $closureOrClass = null, string $alias = 'inter_mix')`
 
-#### `new Container(string $alias = 'oof')`
+#### `new Container(string $alias = 'inter_mix')`
 
-#### `Container::instance(string $alias = 'oof')`
+#### `Container::instance(string $alias = 'inter_mix')`
 
-Our main initializer. `$alias` is actually a signature that is unique  and can be used (through piping) across till `unset()` called. (if `container()` function used) there is optional second parameter; returns Container instance if empty. If Closure or Class name passed, related finalizers are initiated.
+Our main initializer. Optional second parameter `$alias` is actually a signature that is unique  and can be used (through piping) across till `unset()` called. (if `container()` function used) 1st parameter returns Container instance if empty. If Closure or Class name passed, related finalizers are initiated.
 
 ```php
 /* 
@@ -174,10 +171,10 @@ $return1 = container('dream')
             ->registerMethod(TestClass::class, 'getTestResult', [
                 'give' => 346
             ])
-            ->registerParamToClass([
+            ->addDefinitions([
                 'bid' => RestClass::class
             ])
-            ->callMethod(TestClass::class);
+            ->getReturn(TestClass::class);
 // as we are done calling can now modify method
 $return2 = container('dream')
             ->registerMethod(TestClass::class, 'getInterfaceResult', [
@@ -185,9 +182,9 @@ $return2 = container('dream')
             ])
             ->callMethod(TestClass::class);
 // No need to pass any param? initializing is simple (use either of below as you need):
-container('dream',['namespace\class','method']);
-container('dream',['namespace\class@method']);
-container('dream',closure());
+container(['namespace\class','method']);
+container(['namespace\class@method']);
+container(closure());
 /*
 2. You can always keep registering and initializing under a container as long as it is alive.
 3. If one of the container not needed any more, just call unset() at the end of chain & it will be dead.
@@ -195,66 +192,44 @@ container('dream',closure());
 ```
 
 #### `registerClass(string $class, array $parameters = [])`
-
-Takes class name in first parameter and in 2nd parameter it will take the parameters as associative arrays for passing into constructor (if [`disableNamedParameter()`](#disablenamedparameter) is set, you can pass sequential array instead). The keys should be same as the parameter name.
-if you don't need to pass any extra parameter in constructor, you can omit this.
+Takes class name in first parameter and in 2nd parameter it will take the parameters as associative/sequential arrays for passing into constructor. The keys should be same as the parameter name. if you don't need to pass any extra parameter in constructor, you can omit this.
 
 #### `registerMethod(string $class, string $method, array $parameters = [])`
+Class name, method name, parameters. if you need only Class initialized object or don't need to pass any extra parameter in method and have `callOn` set up in class, you can omit this.
 
-Class name, method name, parameters (associative array passing to method, The keys should be same as the parameter name, also if [`disableNamedParameter()`](#disablenamedparameter) is set, you can pass sequential array instead).
-if you need only Class initialized object or don't need to pass any extra parameter in method and have `callOn` set up in class, you can omit this.
+#### `registerProperty(string $class, string $property, mixed $value = null)`
+Register properties which will be resolved during the class resolution.
 
 #### `registerClosure(string $closureAlias, Closure $function, array $parameters = [])`
-
 Register a closure with custom alias (which can be used to call a specific closure later).
 
 #### **Important**
 
-You can (or say _should_ in resolvable classes) define `const callOn` to let know the Container to resolve an specific method of that class. But it will be omitted if method is registered for that class using `registerMethod()`.
+You can define `const callOn` to let know the Container to resolve an specific method of that class. But it will be omitted if method is registered for that class using `registerMethod()`.
 
 ### Mix/Modify
 
-#### `registerParamToClass(array $parameterResource)`
+#### `addDefinitions(array $definitions)`
 
-Register _Parameter to Class_ resolver. Any parameter found matching the key name in `$parameterResource` and by type will be resolved and injected through. It will be resolved in both constructor & method.
+Register definitions. Any parameter found matching the key name in `$definitions` will be resolved and injected through. It will be resolved in both constructor & method.
 
-`$parameterResource` is an associative array formatted as:
+`$definitions` is an associative array formatted as:
 
 ```php
 [
- 'parameter_name' => 'reference_class_to_resolve',
+ 'definition 1' => 'class reference / closure / any mixed value',
  ... => ...
 ]
 ```
 
-#### `registerParamToConstructor(array $parameterResource)`
+#### `setOptions(bool $enableInjection = true, bool $enablePropertyResolution = true, bool $useAttributes = false, string $defaultMethod = null)`
+- Setting `$enableInjection` to false will disable dependency injection.
+- Setting `$enablePropertyResolution` to false will disable class property resolution
+- Setting `$useAttributes` to true will enable attribute based injection on properties
+- Setting `$defaultMethod` will make call to default method if no method is provided via `registerMethod` or `const callOn`
 
-Same as `registerParamToClass` except it will be resolved only if found in any class constructor.
-
-#### `registerParamToMethod(array $parameterResource)`
-
-Same as `registerParamToClass` except it will be resolved if found in any class method but constructor.
-
-#### `setDefaultMethod(string $method)`
-
-Sets default method for method solving. Priority is as:
-
-`registerMethod()` >  `const callOn` > `setDefaultMethod()`
-
-#### `disableNamedParameter()`
-
-Parameter won't be resolved by name. Even you don't need to pass the parameter associative. Parameters will be resolved in sequence disregarding names.
-
-#### `disableAutoResolution()`
-
-Disable auto wiring. It will call closures/classes in usual way without resolving any dependencies.
-#### `enableSingleton()`
-
-Enable Singleton (instead of resolving same class multiple time, return same instance for each)
-
-#### `allowPrivateMethodAccess()`
-
-Calling this method will enable private method access (though it is strongly discouraged). Afterwards you can also call private method as well.
+#### **Important**
+Priority: `registerMethod()` >  `const callOn` > `$defaultMethod`
 
 ### Finalize / Call the chain
 
@@ -262,13 +237,11 @@ Calling this method will enable private method access (though it is strongly dis
 
 Execute & Get the instance of `$class` after resolution.
 
-#### `callMethod(string $class, string $method = null)`
+#### `call(string|Closure|callable $classOrClosure, string|bool $method = null)`
+#### `getReturn(string $id)`
+Execute the method (if applicable) & get the return after resolution. `$method` is optional here. If we need to call different method except the registered one can use this parameter. `getReturn()` will resolve by predefined entries.
 
-Execute the method & get the return after resolution. `$method` is optional here. If we need to call different method except the registered one can use this parameter.
-
-#### `callClosure(string|Closure $closureAlias)`
-
-Execute the Closure & get the return after resolution.
+#### PSR11 compliant
 
 ### Finalize / destroy
 
