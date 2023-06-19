@@ -4,3 +4,6 @@ This library intended to provide you with some class oriented tools that we need
 * Class initialization barrier (Fence)
 * Class Macro (MacroMix)
 * Memoize
+
+
+Check the [documentation](https://intermix.readthedocs.io) for details!
